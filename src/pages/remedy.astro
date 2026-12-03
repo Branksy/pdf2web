@@ -1,0 +1,148 @@
+---
+import Base from '../layouts/Base.astro';
+import PageBanner from '../components/PageBanner.astro';
+import { withBase } from '../lib/paths';
+
+const redFlags = [
+  {
+    title: 'Chronic under-reporting in high-risk contexts',
+    detail:
+      'Very low complaint volumes amid conflict, repression, or known labour or land risks may signal fear, lack of awareness or structural barriers—not the absence of harm.',
+  },
+  {
+    title: 'Repeated complaints on the same issue',
+    detail:
+      'Recurring allegations on land, discrimination, security conduct or labour without systemic corrective action indicate governance failure, not isolated incidents.',
+  },
+  {
+    title: 'Evidence of retaliation or intimidation',
+    detail:
+      'Any credible indication of reprisals against complainants undermines legitimacy and raises serious human rights and reputational risk.',
+  },
+  {
+    title: 'Management-controlled closure without oversight',
+    detail:
+      'Serious allegations handled only at local operational level, without escalation to senior management or board, signal weak governance.',
+  },
+  {
+    title: 'Absence of remedy or meaningful outcomes',
+    detail:
+      'High case-closure rates without corrective action or stakeholder satisfaction indicate procedural compliance rather than effective remedy.',
+  },
+];
+---
+
+<Base
+  title="Access to remedy"
+  description="Grievance mechanisms as access to remedy, effectiveness criteria, and risk governance for investors."
+  currentPath="/remedy"
+>
+  <PageBanner
+    kicker="Close of the guide"
+    title="Grievance mechanisms as access to remedy"
+    lead="Grievance mechanisms are structural components of credible HHRDD—not peripheral features."
+    image="/images/guide/chapter-remedy.jpg"
+  />
+  <p class="lead">
+    Effectiveness should be assessed against UNGP criteria: legitimate, accessible, predictable,
+    equitable, transparent, rights-compatible, a source of continuous learning, and based on
+    engagement with the stakeholders they serve.
+  </p>
+
+  <section>
+    <h2>Two levels investors should not confuse</h2>
+    <div class="card-grid">
+      <article class="card">
+        <h3>Investee operational-level mechanism</h3>
+        <p>
+          Sits closest to affected people and is where remedy is actually delivered. Visibility into
+          it is a necessity: without sight of whether harm is raised, addressed and remedied, the
+          investor has no reliable basis for risk, leverage and tracking judgements.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Investor-level mechanism</h3>
+        <p>
+          Uncommon, but the closer an investor approaches operational control or contribution, the
+          more direct responsibility for ensuring a mechanism exists. Usual expression of investor
+          responsibility is strengthening the investee’s mechanism rather than running one.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where responsibility sits</h2>
+    <p>
+      Primary responsibility to establish operational-level mechanisms rests with companies whose
+      activities may cause or contribute to adverse impacts—proximity and function. Investors
+      generally sit at one or more removes, so responsibility is usually discharged by assessing
+      adequacy and using leverage to strengthen shortfalls. That is not a lesser responsibility; it
+      fits the investor’s position.
+    </p>
+    <p>
+      Assessment cannot be done on management assurances alone. Visibility means structured access
+      to who can use the mechanism safely, what is raised, how complaints are resolved, what
+      outcomes people receive, and whether outcomes hold. Opacity is itself a finding and a risk
+      indicator.
+    </p>
+  </section>
+
+  <section>
+    <h2>When an investor-level mechanism is appropriate</h2>
+    <ul>
+      <li>Significant governance influence (PE ownership, board seats, controlling stakes, structured project finance)</li>
+      <li>Severe or conflict-related risks</li>
+      <li>Investee mechanisms appear inaccessible, lack independence, or fail to protect against retaliation</li>
+      <li>Complaints go persistently unresolved</li>
+      <li>The investor itself caused or contributed to harm</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Risk governance infrastructure</h2>
+    <p>Beyond remedy, grievance mechanisms update the rest of the process:</p>
+    <ul>
+      <li>
+        <a href={withBase('/process/step/3')}>Step 3</a> — reveal whether desk-stage risks are materializing;
+        silence in high-risk settings may mean barriers, not calm
+      </li>
+      <li>
+        <a href={withBase('/process/step/6')}>Step 6</a> — persistent unresolved complaints or retaliation may
+        warrant intensified engagement or reconsideration of exposure
+      </li>
+      <li>
+        <a href={withBase('/process/step/7')}>Step 7</a> — test whether outcomes address root causes, not only
+        whether cases are processed
+      </li>
+    </ul>
+    <p>
+      The core normative purpose remains effective remedy—not procedural closure. Investors should
+      look beyond cases received or closed to whether resolutions are fair, rights-compatible and
+      credible as determined by those affected.
+    </p>
+  </section>
+
+  <section>
+    <h2>Five red flags for investors</h2>
+    <div class="card-grid">
+      {
+        redFlags.map((f, i) => (
+          <article class="card">
+            <p class="phase-label">Flag {i + 1}</p>
+            <h3>{f.title}</h3>
+            <p>{f.detail}</p>
+          </article>
+        ))
+      }
+    </div>
+    <p>
+      Where these indicators are present, consider enhanced engagement, governance intervention,
+      conditionality or reassessment of continued exposure.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href={withBase('/glossary')}>Open glossary</a>
+      <a class="btn btn--ghost" href={withBase('/process/step/9')}>Back to Step 9</a>
+    </div>
+  </section>
+</Base>

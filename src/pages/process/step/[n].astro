@@ -1,0 +1,113 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageBanner from '../../../components/PageBanner.astro';
+import Stepper from '../../../components/react/Stepper';
+import Compass from '../../../components/react/Compass';
+import ScenarioRail from '../../../components/react/ScenarioRail';
+import ByTypePanel from '../../../components/react/ByTypePanel';
+import ContributionTest from '../../../components/react/ContributionTest';
+import DecisionKit from '../../../components/react/DecisionKit';
+import TriggerBoard from '../../../components/react/TriggerBoard';
+import { steps, getStep } from '../../../content/steps';
+import { withBase } from '../../../lib/paths';
+
+export function getStaticPaths() {
+  return steps.map((s) => ({ params: { n: String(s.n) } }));
+}
+
+const n = Number(Astro.params.n);
+const step = getStep(n);
+
+if (!step) {
+  throw new Error(`Unknown step ${n}`);
+}
+
+const prev = getStep(n - 1);
+const next = getStep(n + 1);
+---
+
+<Base
+  title={`Step ${step.n}: ${step.title}`}
+  description={step.why.slice(0, 160)}
+  currentPath={`/process/step/${step.n}`}
+>
+  <PageBanner
+    kicker={`${step.phaseLabel} · Step ${step.n} of 9`}
+    title={step.title}
+    image="/images/guide/chapter-steps.jpg"
+  />
+
+  <Stepper client:load current={step.n} />
+
+  <div class="layout-with-rail">
+    <article class="prose step-content">
+      <Compass client:idle />
+
+      <h2>Why this step matters</h2>
+      <p class="step-content__intro">{step.why}</p>
+
+      {
+        step.insight && (
+          <div class="callout callout--insight">
+            <p class="callout__label">Insight from practice</p>
+            <p>{step.insight}</p>
+          </div>
+        )
+      }
+
+      <h2>What to do</h2>
+      <ul class="step-actions">
+        {step.whatToDo.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <div class="callout callout--avoid">
+        <p class="callout__label">What to avoid</p>
+        <ul>
+          {step.whatToAvoid.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <ByTypePanel client:load byType={step.byType} />
+
+      {step.n === 5 && <ContributionTest client:load />}
+      {step.n === 6 && <DecisionKit client:load />}
+      {step.n === 9 && <TriggerBoard client:load />}
+
+      <section class="decision-summary" aria-labelledby="decision-implications">
+        <h2 id="decision-implications">Decision implications</h2>
+        <p>{step.decisionImplication}</p>
+      </section>
+
+      <nav class="step-nav" aria-label="Step pagination">
+        {
+          prev ? (
+            <a class="step-nav__link step-nav__link--previous" href={withBase(`/process/step/${prev.n}`)}>
+              <span>Previous</span>
+              ← Step {prev.n}: {prev.shortTitle}
+            </a>
+          ) : (
+            <a class="step-nav__link step-nav__link--previous" href={withBase('/process')}>
+              <span>Previous</span>
+              ← Process overview
+            </a>
+          )
+        }
+        {
+          next ? (
+            <a class="step-nav__link step-nav__link--next" href={withBase(`/process/step/${next.n}`)}>
+              <span>Next</span>
+              Step {next.n}: {next.shortTitle} →
+            </a>
+          ) : (
+            <a class="step-nav__link step-nav__link--next" href={withBase('/remedy')}>
+              <span>Next</span>
+              Continue to remedy →
+            </a>
+          )
+        }
+      </nav>
+    </article>
+
+    <ScenarioRail client:load step={step} />
+  </div>
+</Base>

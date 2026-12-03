@@ -1,0 +1,20 @@
+---
+import { withBase } from '../lib/paths';
+
+interface Props {
+  title: string;
+  kicker?: string;
+  lead?: string;
+  image: string;
+}
+
+const { title, kicker, lead, image } = Astro.props;
+---
+
+<header class="page-banner" style={`background-image: url('${withBase(image)}')`}>
+  <div class="page-banner__inner">
+    {kicker && <p class="kicker kicker--on-dark">{kicker}</p>}
+    <h1>{title}</h1>
+    {lead && <p>{lead}</p>}
+  </div>
+</header>

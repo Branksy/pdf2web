@@ -1,0 +1,56 @@
+---
+import { withBase } from '../lib/paths';
+
+const pdfUrl =
+  'https://www.undp.org/sites/g/files/zskgke326/files/2026-11/responsible_investing_in_conflict_online_03-1_0.pdf';
+const pubUrl =
+  'https://www.undp.org/publications/responsible-investing-conflict-affected-contexts-aligning-capital-human-rights-and-peace';
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <div class="partner-logos" aria-label="Publishing partners">
+        <img src={withBase('/images/guide/logo-undp.png')} alt="UNDP" width="120" height="44" />
+        <img
+          src={withBase('/images/guide/logo-bhr.png')}
+          alt="UN Working Group on Business and Human Rights"
+          width="120"
+          height="44"
+        />
+        <img
+          src={withBase('/images/guide/logo-special-procedures.png')}
+          alt="UN Special Procedures"
+          width="120"
+          height="44"
+        />
+      </div>
+      <p>
+        Prototype web edition of <em
+          >Responsible Investing in Conflict-Affected Contexts: Aligning Capital with Human Rights
+          and Peace</em
+        >
+        (UNDP &amp; UN Working Group on Business and Human Rights, 2026).
+      </p>
+      <p>
+        <a href={pdfUrl}>Download the official PDF</a>
+        ·
+        <a href={pubUrl}>UNDP publication page</a>
+      </p>
+      <p class="site-footer__fine">
+        Imagery on this site is reused from the official PDF with orange duotone treatment for
+        chapter banners. This site is not an official UNDP product. Findings, analysis and
+        recommendations are those of the authors and do not necessarily represent those of the
+        United Nations, including UNDP, the Working Group, or UN Member States. Research concluded
+        by 1 July 2026. None of the information constitutes legal advice.
+      </p>
+    </div>
+    <div>
+      <p><strong>Lead writers</strong></p>
+      <p>Gerald Pachoud · Siniša Milatović (UNDP)</p>
+      <p class="site-footer__fine">
+        Copyright © UNDP 2026. Free reproduction of extracts permitted with acknowledgement.
+      </p>
+    </div>
+  </div>
+</footer>

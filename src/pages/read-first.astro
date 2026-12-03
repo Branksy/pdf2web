@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import PageBanner from '../components/PageBanner.astro';
+import PrinciplesAccordion from '../components/react/PrinciplesAccordion';
+import GlossaryTooltip from '../components/react/GlossaryTooltip';
+import { threeQuestions } from '../content/principles';
+import { investorTypes } from '../content/investors';
+import { phases, steps } from '../content/steps';
+import { withBase } from '../lib/paths';
+---
+
+<Base
+  title="If you read only one thing"
+  description="Chapter I digest: why HHRDD for investors, what it is not, where it applies, the nine steps, and principles for getting it right."
+  currentPath="/read-first"
+>
+  <PageBanner
+    kicker="Chapter I"
+    title="If you read only one thing…"
+    lead="Investing responsibly requires respecting human rights. Connection through capital is connection enough."
+    image="/images/guide/chapter-read.jpg"
+  />
+  <p class="lead">
+    In conflict-affected contexts, that responsibility includes{' '}
+    <GlossaryTooltip client:idle termId="hhrdd">heightened human rights due diligence</GlossaryTooltip>.
+  </p>
+
+  <section id="why">
+    <h2>1. Why heightened due diligence</h2>
+    <p>
+      As capital flows through sovereign bonds, listed equities, infrastructure funds and private
+      holdings, standard ESG ratings and country-risk models often miss how a holding can involve an
+      investor in severe harms to people. An expanding body of law is closing the window in which
+      HHRDD can be treated as optional.
+    </p>
+    <p>
+      These harms translate into financial loss: halted projects, revoked licences, sanctioned
+      counterparties, stranded assets, litigation and regulatory exposure. Severe human rights and
+      conflict-related impacts are not externalities—they are leading indicators of value
+      destruction. Neglecting them is not a competing obligation with{' '}
+      <GlossaryTooltip client:idle termId="fiduciary">fiduciary duty</GlossaryTooltip>; it is a
+      failure of it.
+    </p>
+    <div class="pull-quote">
+      <ol>
+        {threeQuestions.map((q) => <li>{q}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section id="what">
+    <h2>2. What HHRDD is — and is not</h2>
+    <p>
+      HHRDD is the framework for environments where armed actors, contested territories, abusive
+      security forces and sanctioned counterparties participate in the economy. Investors and
+      companies both must understand context, interaction with that context, impacts on people, and
+      act to prevent or mitigate harm.
+    </p>
+    <p>
+      Where they differ: companies start from operations and supply chains; investors start from
+      investee activities and apply the cause/contribute/linked test twice—first to the investee,
+      then to their own involvement. Investors rely on financial and governance levers and
+      portfolio-wide triage.
+    </p>
+    <div class="callout callout--avoid">
+      <p class="callout__label">What it is not</p>
+      <p>
+        HHRDD is not a reporting exercise, an engagement checklist, a procedural shield, or reducible
+        to “engage versus divest.” An institution that runs the process but does not let findings
+        change decisions has manufactured a record of having looked—not met the standard.
+      </p>
+    </div>
+  </section>
+
+  <section id="where">
+    <h2>3. Where and when it applies</h2>
+    <p>
+      Conduct HHRDD wherever investors are exposed to heightened risks of severe human rights harm,
+      armed conflict or widespread violence. There are no safe harbours. Strategy shapes intensity,
+      not whether HHRDD should be conducted.
+    </p>
+    <ul>
+      <li>High-risk or conflict-affected geographies</li>
+      <li>
+        Structurally conflict-sensitive sectors (extractives, infrastructure, energy, defence,
+        private security, surveillance/dual-use, logistics, agribusiness)
+      </li>
+      <li>
+        Counterparties linked to military, intelligence, police, SOEs, armed groups, PEPs or alleged
+        serious abuses
+      </li>
+    </ul>
+    <p>
+      Timing matters: leverage is often strongest before commitments are finalized—and again at
+      refinancing, rebalancing, expansion, or before exit. Exit is never human-rights-neutral.
+    </p>
+  </section>
+
+  <section id="how">
+    <h2>4. How investors conduct HHRDD</h2>
+    <p>Nine steps across three phases:</p>
+    <div class="card-grid card-grid--3">
+      {
+        phases.map((phase) => (
+          <article class="card">
+            <p class="phase-label">{phase.label}</p>
+            <ol>
+              {phase.steps.map((n) => {
+                const s = steps.find((step) => step.n === n)!;
+                return (
+                  <li>
+                    <a href={withBase(`/process/step/${n}`)}>{s.title}</a>
+                  </li>
+                );
+              })}
+            </ol>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="who">
+    <h2>5. Who you are shapes what you can do</h2>
+    <p>
+      Responsibility does not depend on{' '}
+      <GlossaryTooltip client:idle termId="leverage">leverage</GlossaryTooltip>, but the adequacy
+      and form of the response does. Direct linkage predominates; adequacy often turns on leverage
+      actually held.
+    </p>
+    <div class="table-scroll">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Investor type</th>
+            <th>Primary leverage</th>
+            <th>Operative moment</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            investorTypes.map((t) => (
+              <tr>
+                <td>{t.label}</td>
+                <td>{t.primaryLeverage}</td>
+                <td>{t.operativeMoment}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="principles">
+    <h2>6. Getting it right</h2>
+    <p>Apply a handful of principles consistently:</p>
+    <PrinciplesAccordion client:idle />
+  </section>
+
+  <section id="bottom-line">
+    <h2>7. The bottom line</h2>
+    <p>
+      HHRDD does not promise perfect foresight. Its purpose is narrower and more durable: under
+      severe risk and deep uncertainty, make decisions that are serious, timely and defensible—to
+      the institution, to regulators, and to the people whose rights are at stake. That requires
+      existing capability—diligence, governance, stewardship and capital allocation—applied with
+      explicit attention to severity, involvement and leverage, and with the urgency irreversible
+      harm warrants.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href={withBase('/introduction')}>Continue to introduction</a>
+      <a class="btn btn--ghost" href={withBase('/process')}>Open the process</a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import RolePicker from '../components/react/RolePicker';
+import { threeQuestions } from '../content/principles';
+import { phases, steps } from '../content/steps';
+import { withBase } from '../lib/paths';
+---
+
+<Base title="Home" currentPath="/">
+  <section
+    class="hero"
+    style={`--hero-photo: url('${withBase('/images/guide/hero-cover.jpg')}')`}
+  >
+    <div>
+      <h1>Responsible Investing in Conflict-Affected Contexts</h1>
+      <p class="lead">
+        A digital companion to the UNDP and UN Working Group guide. Capital is never neutral in
+        conflict — read the essentials, then walk the nine-step HHRDD process with the LogiCore /
+        Karantia scenario alongside.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={withBase('/read-first')}>If you read only one thing</a>
+        <a class="btn btn--ghost" href={withBase('/process/step/1')}>Start the nine steps</a>
+      </div>
+      <p class="hero__credit">
+        A UNDP and UN Working Group on Business and Human Rights guide. Cover imagery from the
+        official publication.
+      </p>
+    </div>
+  </section>
+
+  <div class="pull-quote">
+    <p>Any investor with conflict-affected or high-risk exposure should be able to answer:</p>
+    <ol>
+      {threeQuestions.map((q) => <li>{q}</li>)}
+    </ol>
+  </div>
+
+  <RolePicker client:load />
+
+  <section aria-labelledby="journey-heading">
+    <h2 id="journey-heading">The nine-step journey</h2>
+    <p>
+      HHRDD for investors runs across three phases. It is a governance and escalation framework for
+      capital decisions—not a reporting checklist.
+    </p>
+    <div class="card-grid card-grid--3">
+      {
+        phases.map((phase) => (
+          <article class="card">
+            <p class="phase-label">{phase.label}</p>
+            <ul>
+              {phase.steps.map((n) => {
+                const s = steps.find((step) => step.n === n)!;
+                return (
+                  <li>
+                    <a href={withBase(`/process/step/${n}`)}>
+                      Step {n}: {s.shortTitle}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section aria-labelledby="paths-heading">
+    <h2 id="paths-heading">How to use this edition</h2>
+    <div class="card-grid">
+      <article class="card">
+        <h3>Busy senior reader</h3>
+        <p>
+          Start with <a href={withBase('/read-first')}>If you read only one thing</a> — why HHRDD, what it is
+          not, where it applies, and the principles for getting it right.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Investment / stewardship team</h3>
+        <p>
+          Open the <a href={withBase('/process')}>process framework</a>, pick your investor type above, and walk
+          Steps 1–9 with the LogiCore consortium scenario on each page.
+        </p>
+      </article>
+    </div>
+  </section>
+</Base>

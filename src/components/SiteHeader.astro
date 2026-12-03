@@ -1,0 +1,101 @@
+---
+import RolePicker from './react/RolePicker';
+import SiteSearch from './react/SiteSearch';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const links = [
+  { href: '/read-first', label: 'Read first' },
+  { href: '/introduction', label: 'Intro' },
+  { href: '/process', label: 'Process' },
+  { href: '/remedy', label: 'Remedy' },
+  { href: '/glossary', label: 'Glossary' },
+];
+
+function isCurrent(href: string) {
+  if (href === '/process') return currentPath.startsWith('/process');
+  return currentPath === href || currentPath.startsWith(href + '/');
+}
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-logo" href={withBase('/')}>
+      <span class="site-logo__mark" aria-hidden="true"></span>
+      <span class="site-logo__text">
+        <span class="site-logo__title">Responsible Investing</span>
+        <span class="site-logo__sub">in Conflict-Affected Contexts</span>
+      </span>
+    </a>
+
+    <button
+      type="button"
+      class="site-header__menu-btn"
+      aria-expanded="false"
+      aria-controls="site-header-panel"
+      data-menu-toggle
+    >
+      <span class="sr-only">Menu</span>
+      <span class="site-header__menu-icon" aria-hidden="true"></span>
+    </button>
+
+    <div class="site-header__panel" id="site-header-panel" data-menu-panel>
+      <nav class="site-nav" aria-label="Primary">
+        {
+          links.map((l) => (
+            <a href={withBase(l.href)} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+              {l.label}
+            </a>
+          ))
+        }
+      </nav>
+      <div class="site-header__tools">
+        <RolePicker client:load variant="compact" />
+        <SiteSearch client:idle />
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  function setupHeaderMenu() {
+    const toggle = document.querySelector('[data-menu-toggle]');
+    const panel = document.querySelector('[data-menu-panel]');
+    if (!(toggle instanceof HTMLButtonElement) || !(panel instanceof HTMLElement)) return;
+
+    const close = () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      panel.classList.remove('is-open');
+      document.body.classList.remove('nav-open');
+    };
+
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      panel.classList.toggle('is-open', !open);
+      document.body.classList.toggle('nav-open', !open);
+    });
+
+    panel.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', close);
+    });
+
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') close();
+    });
+
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const sync = () => {
+      if (mq.matches) close();
+    };
+    mq.addEventListener('change', sync);
+  }
+
+  setupHeaderMenu();
+  document.addEventListener('astro:page-load', setupHeaderMenu);
+</script>

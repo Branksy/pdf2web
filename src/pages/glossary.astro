@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageBanner from '../components/PageBanner.astro';
+import { glossary } from '../content/glossary';
+import { withBase } from '../lib/paths';
+---
+
+<Base
+  title="Glossary"
+  description="Key terms: UNGPs, HHRDD, IHL, leverage, cause, contribute, directly linked, severity and fiduciary duty."
+  currentPath="/glossary"
+>
+  <PageBanner
+    kicker="Reference"
+    title="Glossary"
+    lead="Short definitions for terms used throughout the digital edition."
+    image="/images/guide/chapter-intro.jpg"
+  />
+  <p class="lead">Tap dotted terms in the chapters for inline tooltips.</p>
+
+  <div class="glossary-list">
+    {
+      glossary.map((g) => (
+        <article class="glossary-item" id={g.id}>
+          <h2>{g.term}</h2>
+          <p class="phase-label">{g.short}</p>
+          <p>{g.definition}</p>
+        </article>
+      ))
+    }
+  </div>
+
+  <div class="btn-row">
+    <a class="btn btn--primary" href={withBase('/')}>Back to home</a>
+    <a class="btn btn--ghost" href={withBase('/read-first')}>Read first</a>
+  </div>
+</Base>

@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import PageBanner from '../components/PageBanner.astro';
+import PathwayMap from '../components/react/PathwayMap';
+import GlossaryTooltip from '../components/react/GlossaryTooltip';
+import { threeQuestions } from '../content/principles';
+import { withBase } from '../lib/paths';
+---
+
+<Base
+  title="Introduction"
+  description="Why this investor companion guide, who it is for, key concepts, leverage, and what senior decision-makers should do."
+  currentPath="/introduction"
+>
+  <PageBanner
+    kicker="Chapter II"
+    title="Introduction"
+    lead="The 2022 HHRDD Guide is addressed primarily to operating companies. Investors face the same heightened risks through different pathways."
+    image="/images/guide/chapter-intro.jpg"
+  />
+  <p class="lead">
+    This companion translates the framework into a practical, decision-oriented approach across
+    asset classes.
+  </p>
+
+  <section id="why-guide">
+    <h2>1. Why this investor companion?</h2>
+    <p>
+      Responsible investment frameworks have progressed on public equity stewardship, but fixed
+      income—the largest asset class globally—and private markets remain underserved by practical
+      HHRDD guidance. Most frameworks approach human rights through financially material ESG
+      factors. Useful, but incomplete: many adverse impacts are invisible through standard ESG data.
+    </p>
+    <div class="pull-quote">
+      <ol>
+        {threeQuestions.map((q) => <li>{q}</li>)}
+      </ol>
+    </div>
+    <p>
+      These are investment and accountability questions, not mere compliance questions. Answers vary
+      by investor type, asset class and stage of the cycle—but in every case investors must document,
+      defend and disclose them.
+    </p>
+  </section>
+
+  <section id="why-hhrdd">
+    <h2>2. Why conduct HHRDD?</h2>
+    <h3>Investments connect to harm</h3>
+    <p>
+      Even routine investment activities can intersect with violence, repression or serious abuse
+      through the interaction of capital, governance and environments where security forces and armed
+      actors are economic participants. Five common pathways dominate:
+    </p>
+    <PathwayMap client:load />
+
+    <h3>HHRDD as geopolitical risk management</h3>
+    <p>
+      The normative case is accurate but insufficient. In conflict-affected contexts, HHRDD is also a
+      geopolitical risk instrument that sovereign-level country ratings and political-risk insurance
+      are structurally ill-equipped to replicate. Applied rigorously, it surfaces site- and
+      value-chain-specific stress earlier than desk models—through stakeholder intelligence,
+      value-chain mapping and conflict-sensitivity analysis, including{' '}
+      <GlossaryTooltip client:idle termId="ihl">IHL</GlossaryTooltip> exposure.
+    </p>
+  </section>
+
+  <section id="audience">
+    <h2>3. Who is this guide for?</h2>
+    <p>
+      Asset owners, active and passive managers, private equity, credit investors, development
+      finance institutions and investment banks—anyone allocating or intermediating capital with
+      potential exposure to conflict-affected or high-risk contexts. Senior decision-makers and
+      investment committees are a primary audience for governance design (Step 1) and capital
+      decisions (Step 6).
+    </p>
+  </section>
+
+  <section id="how-to-use">
+    <h2>4. How to use this guide</h2>
+    <ul>
+      <li>
+        Start with <a href={withBase('/read-first')}>Chapter I</a> for the executive path.
+      </li>
+      <li>
+        Use this introduction for foundations: {' '}
+        <GlossaryTooltip client:idle termId="ungps">UNGPs</GlossaryTooltip>, standards and leverage.
+      </li>
+      <li>
+        Work the <a href={withBase('/process')}>nine-step process</a> with your investor-type lens selected in
+        the header.
+      </li>
+      <li>
+        Keep <a href={withBase('/remedy')}>grievance and remedy</a> in view as risk-governance infrastructure, not
+        an annex afterthought.
+      </li>
+    </ul>
+  </section>
+
+  <section id="concepts">
+    <h2>5. Key concepts and applicable standards</h2>
+    <p>
+      The UNGP framework applied to investors rests on the corporate responsibility to respect
+      human rights throughout the value chain of capital. Involvement is assessed as{' '}
+      <GlossaryTooltip client:idle termId="cause">cause</GlossaryTooltip>,{' '}
+      <GlossaryTooltip client:idle termId="contribute">contribute</GlossaryTooltip>, or{' '}
+      <GlossaryTooltip client:idle termId="linked">directly linked</GlossaryTooltip>. Applicable
+      standards also include international human rights law, IHL in armed conflict, and
+      related soft-law instruments that operationalize due diligence.
+    </p>
+    <p>
+      Accountability has multiple dimensions: to affected people, to beneficiaries and clients, to
+      regulators, and to the integrity of the institution’s own decision record.
+    </p>
+  </section>
+
+  <section id="leverage">
+    <h2>6. Leverage: the investor’s operative variable</h2>
+    <p>
+      <GlossaryTooltip client:idle termId="leverage">Leverage</GlossaryTooltip> is the ability to
+      effect change in the conduct of an investee or other relevant actors. It is strongest before
+      capital is committed and varies by investment model and asset class: governance rights in PE,
+      covenants in credit, stewardship and coalitions in public markets, mandate design for asset
+      owners, and primary-market gatekeeping for banks.
+    </p>
+    <p>
+      Finding little leverage does not end responsibility. The UNGPs expect investors to build
+      leverage where possible and to consider responsible exit where severe harm persists and
+      influence cannot be exercised adequately.
+    </p>
+  </section>
+
+  <section id="decision-makers">
+    <h2>7. What senior decision-makers should do</h2>
+    <ul>
+      <li>Embed HHRDD scope, thresholds and authority in policy and mandates (Step 1).</li>
+      <li>Ensure triage escalates on severity to people, not only financial materiality (Step 2).</li>
+      <li>Demand triangulated evidence before capital decisions (Steps 3–4).</li>
+      <li>Insist on contribution testing before “linked” classifications (Step 5).</li>
+      <li>Require written engagement briefs with milestones and escalation triggers (Step 6).</li>
+      <li>Review whether interventions work—and whether triggers restart the process (Steps 7–9).</li>
+    </ul>
+    <div class="btn-row">
+      <a class="btn btn--primary" href={withBase('/process')}>Enter the process framework</a>
+      <a class="btn btn--ghost" href={withBase('/read-first')}>Back to read-first</a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,169 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import Stepper from '../../components/react/Stepper';
+import Compass from '../../components/react/Compass';
+import { investorTypes } from '../../content/investors';
+import { steps } from '../../content/steps';
+import { withBase } from '../../lib/paths';
+---
+
+<Base
+  title="The HHRDD process"
+  description="Operational engine: triage, deep dive and decision — plus the LogiCore Group in Karantia scenario."
+  currentPath="/process"
+>
+  <PageBanner
+    kicker="Chapter III"
+    title="The Investor HHRDD Process: The Framework"
+    lead="Screen exposures, escalate where risk triggers are met, and decide—based on severity, leverage and investor responsibility."
+    image="/images/guide/chapter-process.jpg"
+  />
+  <p class="lead">
+    The process follows the same logic as investment decision-making: screen exposures, escalate
+    where risk triggers are met, and decide whether to invest, engage, condition, reduce exposure or
+    exit—based on severity, leverage and investor responsibility.
+  </p>
+
+  <Stepper client:load />
+
+  <div class="layout-with-rail">
+    <div class="prose">
+      <h2>The operational engine</h2>
+      <p>
+        Nine steps run in three phases—policy and triage, decision, and oversight—building on
+        existing investment workflows rather than running parallel to them.
+      </p>
+      <ul>
+        <li>Screen exposures</li>
+        <li>Escalate where risk triggers are met</li>
+        <li>
+          Decide whether to invest, engage, condition, reduce exposure or exit based on severity,
+          leverage and responsibility
+        </li>
+      </ul>
+
+      <h2>Sources used throughout</h2>
+      <ul>
+        <li>
+          <strong>Internal:</strong> holdings and pipeline, policies, deal docs, engagement records,
+          AML/KYC, risk dashboards
+        </li>
+        <li>
+          <strong>Company:</strong> disclosures, assessments, audits, grievances, corrective plans
+        </li>
+        <li>
+          <strong>External:</strong> RULAC/WarWatch, UCDP, ACLED, Freedom House, CIVICUS, WGI,
+          sanctions lists, NGO and UN reporting, investigative media
+        </li>
+        <li>
+          <strong>Stakeholder:</strong> NGO and trade-union reports, multilateral assessments,
+          community-informed inputs where safe
+        </li>
+      </ul>
+
+      <div class="callout callout--avoid">
+        <p class="callout__label">Recurring pitfalls</p>
+        <ul>
+          <li>Treating HHRDD as ESG disclosure</li>
+          <li>Defaulting to “direct linkage” without testing contribution</li>
+          <li>Engagement without escalation milestones</li>
+          <li>Confusing activity with influence</li>
+          <li>Failing to reassess a deteriorating context</li>
+          <li>Over-relying on lagging external ratings</li>
+          <li>Accepting investee responses at face value</li>
+          <li>Assuming minority ownership eliminates responsibility</li>
+          <li>Optimizing for reputation instead of severity of harm</li>
+        </ul>
+      </div>
+
+      <h2>Impacts of different investor types</h2>
+      <p>
+        The engine runs the same way for every investor; leverage and constraints differ. The
+        connecting theme: leverage that protects you later should be designed in early—at mandate,
+        fund formation or financial close.
+      </p>
+      <div class="table-scroll">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Standing constraint</th>
+              <th>Default mitigation</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              investorTypes.map((t) => (
+                <tr>
+                  <td>{t.label}</td>
+                  <td>{t.constraint}</td>
+                  <td>{t.mitigation}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Scenario: LogiCore Group in Karantia</h2>
+      <p>
+        Each step is accompanied by a fictional company: LogiCore Group—a mid-sized European-listed
+        infrastructure and logistics company operating extraction-linked corridors and port
+        infrastructure in Karantia, a fragile state with active non-international armed conflict.
+        Flagship asset: the Karantia Port Expansion Project, financed through a project finance
+        syndicate with a bilateral DFI as anchor.
+      </p>
+      <ul>
+        <li>
+          <strong>Nightfall Pension Fund (NPF):</strong> asset owner via active EM equity and a
+          passive infrastructure index
+        </li>
+        <li>
+          <strong>EM Capital:</strong> active manager with a direct LogiCore position; participated
+          in follow-on equity issuance
+        </li>
+        <li>
+          <strong>InfraIndex:</strong> passive manager; LogiCore is an index constituent
+        </li>
+        <li>
+          <strong>Meridian Partners:</strong> PE GP with 38% controlling stake in port operations
+          subsidiary (NPF is an LP)
+        </li>
+        <li>
+          <strong>RegBank:</strong> credit investor with 22% of the syndicate facility
+        </li>
+        <li>
+          <strong>DevelopCo:</strong> bilateral DFI, anchor investor and lead arranger
+        </li>
+      </ul>
+      <p>
+        Every investor type has simultaneous but structurally different exposure to the same company
+        and context.
+      </p>
+
+      <div class="btn-row">
+        <a class="btn btn--primary" href={withBase('/process/step/1')}>Begin Step 1</a>
+        <a class="btn btn--ghost" href={withBase('/introduction')}>Back to introduction</a>
+      </div>
+    </div>
+
+    <div>
+      <Compass client:idle />
+      <aside class="card">
+        <p class="phase-label">Jump to a step</p>
+        <ol>
+          {
+            steps.map((s) => (
+              <li>
+                <a href={withBase(`/process/step/${s.n}`)}>
+                  {s.n}. {s.shortTitle}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </aside>
+    </div>
+  </div>
+</Base>
